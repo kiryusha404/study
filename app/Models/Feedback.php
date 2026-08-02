@@ -12,6 +12,7 @@ class Feedback extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
 
+    public $timestamps = false;
     protected $table = 'feedbacks';
     protected $fillable = [
         'id',
@@ -20,5 +21,7 @@ class Feedback extends Authenticatable
         'assessment',
         'description',
     ];
+
+
 
 }

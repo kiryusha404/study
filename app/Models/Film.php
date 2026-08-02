@@ -12,6 +12,7 @@ class Film extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
 
+    public $timestamps = false;
     protected $table = 'film';
     protected $fillable = [
         'id',
