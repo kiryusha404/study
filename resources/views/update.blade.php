@@ -11,14 +11,14 @@
             <div class="card">
                 <img src="{{ asset('img/film/' . $film->img) }}" class="card-img-top" alt="...">
                 <div class="card-body">
-                    <form method="POST" action="{{ route('edit_admin') }}">
+                    <form method="POST" action="{{ route('edit_admin') }}" enctype="multipart/form-data">
                         @csrf
 
                         <input type="hidden" value="{{$film->id}}" name="id">
 
                         <div class="mb-3">
                             <label for="exampleFormControlInput1" class="form-label">Фото</label>
-                            <input type="text" class="form-control" id="exampleFormControlInput1" name="img" value="{{$film->img}}">
+                            <input class="form-control" type="file" id="formFile" name="img" accept="image/*">
                         </div>
                         <div class="mb-3">
                             <label for="exampleFormControlInput1" class="form-label">Название</label>

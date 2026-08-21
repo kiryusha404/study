@@ -18,11 +18,11 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                        <form method="POST" action="{{route('add_film')}}">
+                        <form method="POST" action="{{route('add_film')}}" enctype="multipart/form-data">
                             @csrf
                             <div class="mb-3">
                                 <label for="exampleFormControlInput1" class="form-label">Фото</label>
-                                <input type="text" class="form-control" id="exampleFormControlInput1" name="img">
+                                <input class="form-control" type="file" id="formFile" name="img" accept="image/*">
                             </div>
                             <div class="mb-3">
                                 <label for="exampleFormControlInput1" class="form-label">Название</label>

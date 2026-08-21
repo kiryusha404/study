@@ -26,7 +26,7 @@ class MainController extends Controller
 
     //Все фильмы
     public function all_films(){
-        $films = Film::all();
+        $films = Film::orderBy('id', 'DESC')->paginate(2);
         foreach ($films as $film) {
             $film->assessment = $this->assessment($film->id);
         }

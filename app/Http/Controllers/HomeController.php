@@ -6,6 +6,7 @@ use App\Models\Feedback;
 use App\Models\Film;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\File;
 
 class HomeController extends Controller
 {
@@ -58,14 +59,23 @@ class HomeController extends Controller
         }
 
         $validated = $request->validate([
-            'img' => 'required',
+            'img' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'name' => 'required',
             'description' => 'required',
         ]);
 
         $film = new Film();
 
-        $film->img = $validated['img'];
+        if($request->hasFile('img')){
+            $img = $request->file('img');
+
+            $img_name = time() . '_' . uniqid() .  '.' .  $img->getClientOriginalExtension();
+
+            $img->move(public_path('img/film'), $img_name);
+            $film->img = $img_name;
+        }
+
+
         $film->description = $validated['description'];
         $film->name = $validated['name'];
         $film->save();
@@ -81,6 +91,11 @@ class HomeController extends Controller
 
         $film = Film::FindOrFail($request->id);
 
+        $img_path = public_path('img/film/' . $film->img);
+        if(File::exists($img_path)){
+            File::delete($img_path);
+        }
+
         $film->delete();
 
         return redirect()->back();
@@ -93,6 +108,8 @@ class HomeController extends Controller
 
         $film = Film::FindOrFail($id);
 
+
+
         return view('update', compact('film'));
     }
 
@@ -103,14 +120,27 @@ class HomeController extends Controller
 
         $validated = $request->validate([
             'id' => 'required',
-            'img' => 'required',
+            'img' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
             'name' => 'required',
             'description' => 'required',
         ]);
 
         $film = Film::FindOrFail($validated['id']);
 
-        $film->img = $validated['img'];
+        if($request->hasFile('img')){
+            $img_path = public_path('img/film/' . $film->img);
+            if(File::exists($img_path)){
+                File::delete($img_path);
+            }
+
+            $img = $request->file('img');
+
+            $img_name = time() . '_' . uniqid() .  '.' .  $img->getClientOriginalExtension();
+
+            $img->move(public_path('img/film'), $img_name);
+            $film->img = $img_name;
+        }
+
         $film->description = $validated['description'];
         $film->name = $validated['name'];
         $film->save();

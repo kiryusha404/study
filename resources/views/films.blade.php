@@ -24,7 +24,9 @@
 
 
             @endforeach
-
+                <div>
+                    {{$films->links()}}
+                </div>
         </div>
     </div>
 @endsection
